@@ -1099,8 +1099,9 @@ fn read_data_1(data: u64, tgt: Option<Target>) -> Target {
     }
 }
 
-fn load_data(data: &[u8]) -> u64 {
-    u64::from_le_bytes(data[0..8].try_into().unwrap())
+fn load_data(data: &[u8]) -> Option<u64> {
+    let bytes: [u8; 8] = data.get(0..8)?.try_into().ok()?;
+    Some(u64::from_le_bytes(bytes))
 }
 
 /// Enables kernel receive timestamps (`SO_TIMESTAMPNS`) on the CAN socket.
@@ -1137,11 +1138,13 @@ pub async fn read_frame(can: &CanSocket) -> Result<Packet, Error> {
                 CanId::Standard(id) => id.as_raw() as u32,
                 CanId::Extended(id) => id.as_raw(),
             };
-            Ok(Packet {
-                id,
-                data: load_data(frame.data()),
-                rx_time,
-            })
+            let data = load_data(frame.data()).ok_or_else(|| {
+                Error::InvalidHeader(format!(
+                    "short CAN frame: {} bytes (expected 8)",
+                    frame.data().len()
+                ))
+            })?;
+            Ok(Packet { id, data, rx_time })
         }
         Ok((CanFrame::Remote(frame), _)) => panic!("Unexpected remote frame: {:?}", frame),
         Ok((CanFrame::Error(frame), _)) => panic!("Unexpected error frame: {:?}", frame),
@@ -1164,14 +1167,14 @@ mod tests {
         assert_ne!(msg, msg_swapped);
         assert_eq!(msg2, msg_swapped);
 
-        let data = load_data(&msg);
+        let data = load_data(&msg).unwrap();
         assert_eq!(data, 0x000DD8035540C162);
     }
 
     #[test]
     fn test_parse_headers() {
         let msg0 = [0x5b, 0x83, 0x82, 0x32, 0x3b, 0x80, 0x88, 0x0c];
-        let dat0 = load_data(&msg0);
+        let dat0 = load_data(&msg0).unwrap();
         let hdr0 = read_header(dat0, None).unwrap();
 
         assert_eq!(
@@ -1189,7 +1192,7 @@ mod tests {
         );
 
         let msg1 = [0x89, 0x83, 0x06, 0x00, 0x00, 0x00, 0x00, 0x40];
-        let dat1 = load_data(&msg1);
+        let dat1 = load_data(&msg1).unwrap();
         let hdr1 = read_header(dat1, None).unwrap();
 
         assert_eq!(
@@ -1207,7 +1210,7 @@ mod tests {
         );
 
         let msg2 = [0x6a, 0x7c, 0x26, 0xa3, 0x00, 0x00, 0x00, 0x80];
-        let dat2 = load_data(&msg2);
+        let dat2 = load_data(&msg2).unwrap();
         let hdr2 = read_header(dat2, None).unwrap();
 
         assert_eq!(
@@ -1228,7 +1231,7 @@ mod tests {
     #[test]
     fn test_parse_targets() {
         let msg0 = [0x62, 0xC1, 0x40, 0x55, 0x03, 0xD8, 0x0D, 0x00];
-        let data0 = load_data(&msg0);
+        let data0 = load_data(&msg0).unwrap();
         let target0 = read_data(data0, None);
 
         assert_eq!(
@@ -1245,7 +1248,7 @@ mod tests {
         );
 
         let msg1 = [0x6D, 0x0A, 0x7D, 0x01, 0x60, 0xCB, 0x01, 0x00];
-        let data1 = load_data(&msg1);
+        let data1 = load_data(&msg1).unwrap();
         let target1 = read_data(data1, None);
 
         assert_eq!(
@@ -1300,3 +1303,7 @@ mod tests {
         assert_eq!(crc, 0xD5AB);
     }
 }
+
+#[cfg(test)]
+#[path = "can_test.rs"]
+mod extra_tests;
