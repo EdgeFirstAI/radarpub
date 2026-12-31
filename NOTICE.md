@@ -14,22 +14,22 @@ This software includes the following third-party components:
 
 **Core Runtime & Async:**
 
-- tokio v1.53.1 (MIT) - Copyright Tokio Contributors
-- tracing v0.1.44 (MIT) - Copyright Tokio Contributors
-- tracing-subscriber v0.3.23 (MIT) - Copyright Tokio Contributors
+- tokio v1.55.1 (MIT) - Copyright Tokio Contributors
+- tracing v0.1.45 (MIT) - Copyright Tokio Contributors
+- tracing-subscriber v0.3.24 (MIT) - Copyright Tokio Contributors
 - tracing-log v0.2.0 (MIT) - Copyright Tokio Contributors
 - tracing-journald v0.3.2 (MIT) - Copyright Tokio Contributors
-- env_logger v0.11.11 (MIT OR Apache-2.0) - Copyright env_logger developers
-- log v0.4.34 (MIT OR Apache-2.0) - Copyright The Rust Project Developers
+- env_logger v0.11.13 (MIT OR Apache-2.0) - Copyright env_logger developers
+- log v0.4.35 (MIT OR Apache-2.0) - Copyright The Rust Project Developers
 
 **Zenoh Middleware:**
 
-- zenoh v1.10.0 (EPL-2.0 OR Apache-2.0) - Copyright 2024 ZettaScale Technology
+- zenoh v1.10.2 (EPL-2.0 OR Apache-2.0) - Copyright 2024 ZettaScale Technology
 
 **Sensor Interfaces:**
 
 - socketcan v3.6.2 (MIT) - Copyright socketcan-rs contributors
-- libc v0.2.189 (MIT OR Apache-2.0) - Copyright The Rust Project Developers
+- libc v0.2.192 (MIT OR Apache-2.0) - Copyright The Rust Project Developers
 
 **Data Processing:**
 
@@ -44,15 +44,16 @@ This software includes the following third-party components:
 
 **Message Serialization:**
 
-- serde_json v1.0.151 (MIT OR Apache-2.0) - Copyright Serde Developers
-- edgefirst-schemas v4.0.0 (Apache-2.0) - Copyright 2025 Au-Zone Technologies
+- serde_json v1.0.158 (MIT OR Apache-2.0) - Copyright Serde Developers
+- edgefirst-schemas v4.2.0 (Apache-2.0) - Copyright 2025 Au-Zone Technologies
   > **Note:** Internal Au-Zone dependency for EdgeFirst message format definitions
 
 **Protocol & Utilities:**
 
 - crc16 v0.4.0 (MIT) - Copyright crc16 developers
-- uuid v1.26.0 (Apache-2.0 OR MIT) - Copyright uuid developers
-- clap v4.6.6 (MIT OR Apache-2.0) - Copyright clap-rs developers
+- uuid v1.30.1 (Apache-2.0 OR MIT) - Copyright uuid developers
+- clap v4.6.10 (MIT OR Apache-2.0) - Copyright clap-rs developers
+- gethostname v1.1.0 (Apache-2.0) - Copyright Sebastian Wiesner
 
 **Inter-thread Communication:**
 
@@ -61,7 +62,7 @@ This software includes the following third-party components:
 **Profiling (Optional):**
 
 - tracing-tracy v0.12.0 (MIT OR Apache-2.0) - Copyright Embark Studios
-- tracy-client v0.19.0 (MIT OR Apache-2.0) - Copyright Embark Studios
+- tracy-client v0.19.1 (MIT OR Apache-2.0) - Copyright Embark Studios
 
 ### License Summary
 
@@ -85,5 +86,5 @@ cargo tree --format "{p} {l}"
 
 ---
 
-**Last Updated:** 2025-11-25
+**Last Updated:** 2026-12-31
 **SBOM Generation:** Automated via GitHub Actions on every release
