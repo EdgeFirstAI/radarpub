@@ -14,7 +14,7 @@
 # Action Versions (verified August 2026):
 # - actions/checkout@v4
 # - actions/download-artifact@v4
-# - lewagon/wait-on-check-action@v1.3.4
+# - lewagon/wait-on-check-action@369769072fe522a3a8a85c03c96af1e5242a1994 (v1.9.1)
 # - dawidd6/action-download-artifact@v6
 # - softprops/action-gh-release@v2
 
@@ -78,9 +78,11 @@ jobs:
     name: Wait for Build Workflows
     needs: prepare-release
     runs-on: ubuntu-22.04
+    permissions:
+      checks: read
     steps:
       - name: Wait for Build workflow (x86_64)
-        uses: lewagon/wait-on-check-action@v1.3.4
+        uses: lewagon/wait-on-check-action@369769072fe522a3a8a85c03c96af1e5242a1994 # v1.9.1
         with:
           ref: ${{ github.sha }}
           check-name: 'Build (x86_64)'
@@ -88,7 +90,7 @@ jobs:
           wait-interval: 10
 
       - name: Wait for Build workflow (aarch64)
-        uses: lewagon/wait-on-check-action@v1.3.4
+        uses: lewagon/wait-on-check-action@369769072fe522a3a8a85c03c96af1e5242a1994 # v1.9.1
         with:
           ref: ${{ github.sha }}
           check-name: 'Build (aarch64)'

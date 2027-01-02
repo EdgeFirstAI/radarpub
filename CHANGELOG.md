@@ -10,6 +10,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - PointCloud2 field datatypes come from the `edgefirst-schemas` `sensor_msgs::point_field` constants instead of a local enum (EDGEAI-2200).
+- Dependencies updated to their latest semver-compatible releases, including Zenoh 1.10.2, tokio 1.55.1 and edgefirst-schemas 4.2.0. Profiling with Tracy now needs a Tracy 0.15.0 profiler
+
+### Fixed
+
+- The service could stay running but stop publishing and responding when Zenoh peers connected or disconnected, because of a deadlock in Zenoh 1.10.0 and 1.10.1
 
 ## [1.9.0] - 2026-10-07
 

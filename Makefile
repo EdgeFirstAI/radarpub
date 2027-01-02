@@ -77,6 +77,9 @@ doc:
 	@echo "Generating documentation..."
 	cargo doc --no-deps --open --all-features
 
+CYCLONEDX_URL := https://github.com/CycloneDX/cyclonedx-cli/releases/download/v0.33.1/cyclonedx-linux-x64
+CYCLONEDX_SHA256 := bfc8b2538da86fe239bc53658bbb63c1c8c510a293c1e6891aa5bea5d3c58746
+
 # Generate SBOM (Software Bill of Materials)
 sbom:
 	@echo "Generating SBOM..."
@@ -92,10 +95,11 @@ sbom:
 	fi
 	@if ! command -v cyclonedx >/dev/null 2>&1 && ! [ -f ~/.local/bin/cyclonedx ]; then \
 		echo "Installing CycloneDX CLI..."; \
-		mkdir -p ~/.local/bin; \
-		wget -q -O ~/.local/bin/cyclonedx \
-			https://github.com/CycloneDX/cyclonedx-cli/releases/download/v0.27.1/cyclonedx-linux-x64; \
-		chmod +x ~/.local/bin/cyclonedx; \
+		mkdir -p ~/.local/bin && \
+		wget -q -O ~/.local/bin/cyclonedx.download "$(CYCLONEDX_URL)" && \
+		echo "$(CYCLONEDX_SHA256)  $$HOME/.local/bin/cyclonedx.download" | sha256sum -c - && \
+		chmod +x ~/.local/bin/cyclonedx.download && \
+		mv ~/.local/bin/cyclonedx.download ~/.local/bin/cyclonedx; \
 	fi
 	@.github/scripts/generate_sbom.sh
 	@echo "✅ SBOM generated: sbom.json"
